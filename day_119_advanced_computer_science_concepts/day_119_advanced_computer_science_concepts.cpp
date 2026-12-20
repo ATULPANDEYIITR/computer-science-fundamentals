@@ -46,14 +46,14 @@ int main() {
         vector<string> samples{"", "0", "1", "01", "101", "010", "1101"};
         for (const auto& sample : samples)
             cout << '"' << sample << "\" "
-                 << (dfaAccepts(sample) ? "accepted" : "rejected") << '\\n';
+                 << (dfaAccepts(sample) ? "accepted" : "rejected") << '\n';
         auto result = subsetSum({3, 5, 7, 10}, 15);
         cout << "Subset-sum witness:";
         if (result.found) for (int value : result.witness) cout << " " << value;
         else cout << " none";
-        cout << "\\nCandidate subsets examined: " << result.checked << '\\n';
+        cout << "\nCandidate subsets examined: " << result.checked << '\n';
     } catch (const exception& error) {
-        cerr << "Theory lab error: " << error.what() << '\\n';
+        cerr << "Theory lab error: " << error.what() << '\n';
         return 1;
     }
 }

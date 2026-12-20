@@ -34,14 +34,14 @@ int main() {
         long long expected = 1LL * workerCount * increments;
         if (counter.load() != expected) throw runtime_error("Counter invariant failed");
         cout << "Threads: " << workerCount << ", counter: " << counter
-             << ", expected: " << expected << '\\n';
-        cout << "Elapsed seconds: " << elapsed << '\\n';
+             << ", expected: " << expected << '\n';
+        cout << "Elapsed seconds: " << elapsed << '\n';
 
         cout << "Independent job results: ";
         for (int id = 1; id <= 6; ++id) cout << calculateJob(id) << " ";
-        cout << '\\n';
+        cout << '\n';
     } catch (const exception& error) {
-        cerr << "Concurrency lab error: " << error.what() << '\\n';
+        cerr << "Concurrency lab error: " << error.what() << '\n';
         return 1;
     }
 }

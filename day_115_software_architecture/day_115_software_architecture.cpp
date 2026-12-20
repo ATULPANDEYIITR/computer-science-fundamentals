@@ -64,15 +64,15 @@ int main() {
             try {
                 cout << now << " " << breaker.call(
                     [healthy] { return paymentService(healthy); }, now)
-                     << " " << stateName(breaker.getState()) << '\\n';
+                     << " " << stateName(breaker.getState()) << '\n';
             } catch (const exception& error) {
                 cout << now << " " << error.what() << " "
-                     << stateName(breaker.getState()) << '\\n';
+                     << stateName(breaker.getState()) << '\n';
             }
         }
-        cout << "Final breaker state: " << stateName(breaker.getState()) << '\\n';
+        cout << "Final breaker state: " << stateName(breaker.getState()) << '\n';
     } catch (const exception& error) {
-        cerr << "Architecture lab error: " << error.what() << '\\n';
+        cerr << "Architecture lab error: " << error.what() << '\n';
         return 1;
     }
 }

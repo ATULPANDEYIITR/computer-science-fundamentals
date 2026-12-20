@@ -47,11 +47,11 @@ int main() {
                  << " desired=" << result.desired
                  << " instances=" << result.instances
                  << " capacity=" << result.provisionedCapacity
-                 << " monthly_compute=" << result.monthlyCost << '\\n';
+                 << " monthly_compute=" << result.monthlyCost << '\n';
         }
-        cout << "Illustrative monthly compute total: " << total << '\\n';
+        cout << "Illustrative monthly compute total: " << total << '\n';
     } catch (const exception& error) {
-        cerr << "Cloud planning error: " << error.what() << '\\n';
+        cerr << "Cloud planning error: " << error.what() << '\n';
         return 1;
     }
 }

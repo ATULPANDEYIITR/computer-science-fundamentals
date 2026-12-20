@@ -71,7 +71,7 @@ public:
         }
     }
     void printAudit() const {
-        for (const auto& event : audit) cout << event << '\\n';
+        for (const auto& event : audit) cout << event << '\n';
     }
 };
 
@@ -83,20 +83,20 @@ int main() {
         }, {{"alice","sales"},{"root","admin"},{"guest","viewer"}});
         const Product* found = service.search("KB-001");
         if (found) cout << "Catalog search: " << found->name
-                        << " stock=" << found->stock << '\\n';
+                        << " stock=" << found->stock << '\n';
         Order order = service.createOrder("alice","KB-001",2,"request-2026-001");
         Order retry = service.createOrder("alice","KB-001",2,"request-2026-001");
-        cout << "Order ID: " << order.id << ", retry ID: " << retry.id << '\\n';
+        cout << "Order ID: " << order.id << ", retry ID: " << retry.id << '\n';
         found = service.search("KB-001");
-        cout << "Remaining stock: " << found->stock << '\\n';
+        cout << "Remaining stock: " << found->stock << '\n';
         try { service.createOrder("alice","MS-002",10,"request-2026-002"); }
-        catch (const exception& error) { cout << "Expected stock protection: " << error.what() << '\\n'; }
+        catch (const exception& error) { cout << "Expected stock protection: " << error.what() << '\n'; }
         try { service.createOrder("guest","KB-001",1,"request-2026-003"); }
-        catch (const exception& error) { cout << "Expected authorization denial: " << error.what() << '\\n'; }
-        cout << "Audit trail:\\n";
+        catch (const exception& error) { cout << "Expected authorization denial: " << error.what() << '\n'; }
+        cout << "Audit trail:\n";
         service.printAudit();
     } catch (const exception& error) {
-        cerr << "Capstone error: " << error.what() << '\\n';
+        cerr << "Capstone error: " << error.what() << '\n';
         return 1;
     }
 }

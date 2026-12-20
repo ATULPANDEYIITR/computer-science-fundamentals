@@ -89,12 +89,12 @@ int main() {
             {"/data/private.key", false, false}
         });
         int fd = process.openFile("/data/report.txt", "r");
-        cout << "Process " << process.pid << " opened descriptor " << fd << '\\n';
+        cout << "Process " << process.pid << " opened descriptor " << fd << '\n';
         process.closeFd(fd);
         try { process.openFile("/data/private.key", "r"); }
-        catch (const exception& error) { cout << "Expected access check: " << error.what() << '\\n'; }
+        catch (const exception& error) { cout << "Expected access check: " << error.what() << '\n'; }
         process.signal("SIGTERM");
-        cout << "Process state: " << process.state << '\\n';
+        cout << "Process state: " << process.state << '\n';
 
         FirstFitArena arena(128);
         int a = arena.allocate(32), b = arena.allocate(24);
@@ -102,9 +102,9 @@ int main() {
         cout << "Coalesced free blocks:";
         for (auto block : arena.free())
             cout << " [" << block.first << ", " << block.second << "]";
-        cout << '\\n';
+        cout << '\n';
     } catch (const exception& error) {
-        cerr << "Systems programming lab error: " << error.what() << '\\n';
+        cerr << "Systems programming lab error: " << error.what() << '\n';
         return 1;
     }
 }
