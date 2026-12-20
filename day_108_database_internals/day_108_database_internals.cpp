@@ -144,17 +144,17 @@ int main() {
         engine.readPage(2); engine.readPage(3);
         const auto& stats = engine.metrics();
         cout << "Buffer hits/misses/evictions: " << stats.hits << "/"
-             << stats.misses << "/" << stats.evictions << '\\n';
+             << stats.misses << "/" << stats.evictions << '\n';
 
         int tx = engine.begin();
         engine.updatePage(tx, 2, {"order: 100", "order: 101", "order: 102"});
         engine.commit(tx);
         engine.crash();
         engine.recover();
-        cout << "Recovered page LSN: " << engine.durablePage(2).lsn << '\\n';
-        for (const auto& row : engine.scan("Ada")) cout << row << '\\n';
+        cout << "Recovered page LSN: " << engine.durablePage(2).lsn << '\n';
+        for (const auto& row : engine.scan("Ada")) cout << row << '\n';
     } catch (const exception& error) {
-        cerr << "Database internals lab error: " << error.what() << '\\n';
+        cerr << "Database internals lab error: " << error.what() << '\n';
         return 1;
     }
     return 0;

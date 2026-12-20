@@ -45,14 +45,14 @@ int main() {
     for (const auto& test : tests) {
         try {
             test.run(); ++passed;
-            cout << "PASS [" << test.level << "] " << test.name << '\\n';
+            cout << "PASS [" << test.level << "] " << test.name << '\n';
         } catch (const exception& error) {
             ++failed;
             cout << "FAIL [" << test.level << "] " << test.name
-                 << ": " << error.what() << '\\n';
+                 << ": " << error.what() << '\n';
         }
     }
     cout << "Summary: " << passed << " passed, " << failed
-         << " failed, " << tests.size() << " total\\n";
+         << " failed, " << tests.size() << " total\n";
     return failed == 0 ? 0 : 1;
 }

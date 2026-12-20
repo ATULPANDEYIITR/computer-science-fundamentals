@@ -57,7 +57,7 @@ public:
         addCommit(mergeId, "Merge " + source + " into " + target,
                   {targetTip, sourceTip});
         branches[target] = mergeId;
-        cout << "Merge parents: " << targetTip << ", " << sourceTip << '\\n';
+        cout << "Merge parents: " << targetTip << ", " << sourceTip << '\n';
     }
     string branchTip(const string& branch) const { return branches.at(branch); }
 };
@@ -71,12 +71,12 @@ int main() {
         repo.commitOn("feature/report", "c3", "Implement report export");
         repo.commitOn("main", "c4", "Update documentation");
         cout << boolalpha << "Feature based on main: "
-             << repo.isAncestor("c2", "c3") << '\\n';
-        cout << "Main contains feature tip: " << repo.isAncestor("c3", "c4") << '\\n';
+             << repo.isAncestor("c2", "c3") << '\n';
+        cout << "Main contains feature tip: " << repo.isAncestor("c3", "c4") << '\n';
         repo.merge("main", "feature/report", "c5");
-        cout << "Main after merge: " << repo.branchTip("main") << '\\n';
+        cout << "Main after merge: " << repo.branchTip("main") << '\n';
     } catch (const exception& error) {
-        cerr << "Version control lab error: " << error.what() << '\\n';
+        cerr << "Version control lab error: " << error.what() << '\n';
         return 1;
     }
 }

@@ -74,7 +74,7 @@ int main() {
         bool allowed = engine.authorize(check.session, check.resource,
                                         check.action, 1000, check.sensitive);
         cout << (allowed ? "ALLOW " : "DENY  ") << check.session << " "
-             << check.resource << " " << check.action << '\\n';
+             << check.resource << " " << check.action << '\n';
     }
-    cout << "Audit decisions: " << engine.audit.size() << '\\n';
+    cout << "Audit decisions: " << engine.audit.size() << '\n';
 }

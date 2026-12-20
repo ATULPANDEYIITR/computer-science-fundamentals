@@ -34,14 +34,14 @@ int main() {
         long long aliceShared = modPow(bobPublic, alicePrivate, prime);
         long long bobShared = modPow(alicePublic, bobPrivate, prime);
 
-        cout << "Toy public values: " << alicePublic << ", " << bobPublic << '\\n';
+        cout << "Toy public values: " << alicePublic << ", " << bobPublic << '\n';
         cout << "Toy shared value matches: "
-             << boolalpha << (aliceShared == bobShared) << '\\n';
-        cout << "Shared value: " << aliceShared << '\\n';
+             << boolalpha << (aliceShared == bobShared) << '\n';
+        cout << "Shared value: " << aliceShared << '\n';
         cout << "For real applications use a reviewed cryptographic library "
-                "and an authenticated protocol.\\n";
+                "and an authenticated protocol.\n";
     } catch (const exception& error) {
-        cerr << "Crypto demonstration error: " << error.what() << '\\n';
+        cerr << "Crypto demonstration error: " << error.what() << '\n';
         return 1;
     }
 }

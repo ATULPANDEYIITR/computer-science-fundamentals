@@ -86,11 +86,11 @@ int main() {
         cout << "Lifecycle: ";
         for (size_t i = 0; i < item.history.size(); ++i)
             cout << (i ? " -> " : "") << item.history[i];
-        cout << "\\nTraceability gaps: " << item.gaps() << '\\n';
+        cout << "\nTraceability gaps: " << item.gaps() << '\n';
         try { item.advance(); }
-        catch (const exception& error) { cout << "Expected gate: " << error.what() << '\\n'; }
+        catch (const exception& error) { cout << "Expected gate: " << error.what() << '\n'; }
     } catch (const exception& error) {
-        cerr << "SDLC lab error: " << error.what() << '\\n';
+        cerr << "SDLC lab error: " << error.what() << '\n';
         return 1;
     }
 }
